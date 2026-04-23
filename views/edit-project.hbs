@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <h2 class="text-center fw-bold mb-4">EDIT PROJECT</h2>
+                
+                <form action="/edit-project/{{project.id}}" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Project Name</label>
+                        <input type="text" class="form-control custom-input" name="projectName" value="{{project.name}}" required>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Start Date</label>
+                            <input type="date" class="form-control custom-input" name="startDate" value="{{project.start_date_formatted}}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">End Date</label>
+                            <input type="date" class="form-control custom-input" name="endDate" value="{{project.end_date_formatted}}" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Description</label>
+                        <textarea class="form-control custom-input" name="description" rows="4" required>{{project.description}}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Pilih Ulang Technologies</label>
+                        <div class="row">
+                            <div class="col-6 mb-2">
+                                <input type="checkbox" name="technologies" value="Node Js"> Node Js<br>
+                                <input type="checkbox" name="technologies" value="Next Js"> Next Js<br>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <input type="checkbox" name="technologies" value="React Js"> React Js<br>
+                                <input type="checkbox" name="technologies" value="TypeScript"> TypeScript<br>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="uploadImage" class="form-label fw-bold">Update Image (Opsional)</label>
+                        <div class="input-group custom-input overflow-hidden p-0">
+                            <input type="file" class="form-control border-0" id="uploadImage" name="uploadImage" accept="image/*">
+                        </div>
+                        <div class="form-text mt-2">Biarkan kosong jika tidak ingin mengubah gambar.</div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="/my-project" class="btn btn-outline-dark rounded-pill px-4">Batal</a>
+                        <button type="submit" class="btn btn-dark rounded-pill px-5 fw-bold">Update</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
